@@ -28,7 +28,7 @@ jobs:
         include:
           - { os: ubuntu-22.04, pkg: linux-x86_64.tar.gz }
           - { os: windows-latest, pkg: windows-x64.zip }
-          - { os: macos-14, pkg: macos-universal.zip }
+          - { os: macos-15, pkg: macos-universal.zip }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
