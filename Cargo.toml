@@ -1,0 +1,33 @@
+[package]
+name = "daedalus-pad"
+version = "4.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+description = "Daedalus Pad: a fast, light text editor built on the Daedalus editor core"
+publish = false
+
+[[bin]]
+name = "daedalus-pad"
+path = "src/main.rs"
+
+[dependencies]
+# The IDE's own layers: text buffer, syntax highlighting, find/replace, line
+# operations, theme and the editor view. Built without an edition feature
+# (every language), like Daedalus HUB and Learn, but with every grammar.
+daedalus-core = { path = "../DaedalusRust/crates/daedalus-core", features = ["all-grammars"] }
+daedalus-ui = { path = "../DaedalusRust/crates/daedalus-ui" }
+eframe = "0.37"
+egui = "0.37"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
