@@ -15,8 +15,8 @@ path = "src/main.rs"
 # The IDE's own layers: text buffer, syntax highlighting, find/replace, line
 # operations, theme and the editor view. Built without an edition feature
 # (every language), like Daedalus HUB and Learn, but with every grammar.
-daedalus-core = { path = "../DaedalusRust/crates/daedalus-core", features = ["all-grammars"] }
-daedalus-ui = { path = "../DaedalusRust/crates/daedalus-ui" }
+daedalus-core = { path = "../../IDEs/DaedalusRust/crates/daedalus-core", features = ["all-grammars"] }
+daedalus-ui = { path = "../../IDEs/DaedalusRust/crates/daedalus-ui" }
 eframe = "0.37"
 egui = "0.37"
 serde = { version = "1", features = ["derive"] }

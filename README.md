@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../DaedalusRust/packaging/icons/daedalus-64.png" alt="" width="40" align="middle">&nbsp;
+  <img src="../../IDEs/DaedalusRust/packaging/icons/daedalus-64.png" alt="" width="40" align="middle">&nbsp;
   <b>Daedalus Pad</b>: a fast, light text editor.
 </p>
 
@@ -29,11 +29,11 @@ Pad saves exactly what you typed (no trimming, no added final newline).
 ## Build
 
 ```sh
-../DaedalusRust/scripts/cargo-safe build --release --offline   # ./target/release/daedalus-pad
-../DaedalusRust/scripts/cargo-safe test --offline
+../../IDEs/DaedalusRust/scripts/cargo-safe build --release --offline   # ./target/release/daedalus-pad
+../../IDEs/DaedalusRust/scripts/cargo-safe test --offline
 ```
 
-Pad uses `../DaedalusRust/crates/daedalus-{core,ui}` by path, like Daedalus HUB and Learn.
+Pad uses `../../IDEs/DaedalusRust/crates/daedalus-{core,ui}` by path, like Daedalus HUB and Learn.
 
 ## License
 

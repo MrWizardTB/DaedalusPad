@@ -1,7 +1,7 @@
 # Build, test and package Daedalus Pad on Linux, macOS and Windows.
 # - Every run (manual or tag) uploads the packages as workflow artifacts.
 # - Pushing a tag like v4.1.0 also creates a GitHub release with them and SHA256SUMS.txt.
-# Daedalus Pad builds on the Daedalus core next to it (path = "../DaedalusRust/…", public),
+# Daedalus Pad builds on the Daedalus core next to it (path = "../../IDEs/DaedalusRust/…", public),
 # which needs the private DaedalusPlugins next to it: the PLUGINS_TOKEN secret is a
 # read-only token for that repository.
 name: release
@@ -38,8 +38,8 @@ jobs:
           TOKEN: ${{ secrets.PLUGINS_TOKEN }}
         run: |
           [ -n "$TOKEN" ] || { echo "::error::Add the PLUGINS_TOKEN secret (read access to DaedalusPlugins)"; exit 1; }
-          git clone --depth 1 --branch "$CORE_REF" https://github.com/MrWizardTB/DaedalusRust.git ../DaedalusRust
-          git clone --depth 1 --branch "$PLUGINS_REF" "https://x-access-token:${TOKEN}@github.com/MrWizardTB/DaedalusPlugins.git" ../DaedalusPlugins
+          git clone --depth 1 --branch "$CORE_REF" https://github.com/MrWizardTB/DaedalusRust.git ../../IDEs/DaedalusRust
+          git clone --depth 1 --branch "$PLUGINS_REF" "https://x-access-token:${TOKEN}@github.com/MrWizardTB/DaedalusPlugins.git" ../../AdditionalTools/DaedalusPlugins
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
