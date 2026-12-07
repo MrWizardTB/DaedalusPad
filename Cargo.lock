@@ -734,7 +734,7 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "daedalus-core"
-version = "5.0.0-alpha.2"
+version = "5.0.0-beta.1"
 dependencies = [
  "daedalus-history",
  "daedalus-intentions",
@@ -749,7 +749,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-history"
-version = "5.0.0-alpha.2"
+version = "5.0.0-beta.1"
 dependencies = [
  "git2",
  "rusqlite",
@@ -757,7 +757,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-intentions"
-version = "5.0.0-alpha.2"
+version = "5.0.0-beta.1"
 dependencies = [
  "daedalus-lang",
  "ropey",
@@ -766,7 +766,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-lang"
-version = "5.0.0-alpha.2"
+version = "5.0.0-beta.1"
 dependencies = [
  "daedalus-plugins",
  "ropey",
@@ -794,7 +794,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-pad"
-version = "5.0.0-alpha.2"
+version = "5.0.0-beta.1"
 dependencies = [
  "daedalus-core",
  "daedalus-ui",
@@ -814,7 +814,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-services"
-version = "5.0.0-alpha.2"
+version = "5.0.0-beta.1"
 dependencies = [
  "daedalus-lang",
  "git2",
@@ -827,7 +827,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-ui"
-version = "5.0.0-alpha.2"
+version = "5.0.0-beta.1"
 dependencies = [
  "daedalus-core",
  "egui",
