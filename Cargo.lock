@@ -734,7 +734,7 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "daedalus-core"
-version = "4.2.1"
+version = "5.0.0-alpha.2"
 dependencies = [
  "daedalus-lang",
  "daedalus-services",
@@ -747,7 +747,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-lang"
-version = "4.2.1"
+version = "5.0.0-alpha.2"
 dependencies = [
  "daedalus-plugins",
  "ropey",
@@ -795,7 +795,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-services"
-version = "4.2.1"
+version = "5.0.0-alpha.2"
 dependencies = [
  "daedalus-lang",
  "git2",
@@ -808,7 +808,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-ui"
-version = "4.2.1"
+version = "5.0.0-alpha.2"
 dependencies = [
  "daedalus-core",
  "egui",

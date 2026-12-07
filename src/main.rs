@@ -16,10 +16,8 @@ fn main() -> eframe::Result {
             .with_title("Daedalus Pad")
             .with_app_id("dev.daedalus.Pad")
             .with_icon(
-                eframe::icon_data::from_png_bytes(include_bytes!(
-                    "../../DaedalusRust/packaging/icons/daedalus-256.png"
-                ))
-                .unwrap_or_default(),
+                eframe::icon_data::from_png_bytes(include_bytes!("../brand/icon-256.png"))
+                    .unwrap_or_default(),
             )
             .with_drag_and_drop(true)
             .with_inner_size([1100.0, 720.0])
