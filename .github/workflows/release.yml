@@ -1,6 +1,7 @@
 # Build, test and package Daedalus Pad on Linux, macOS and Windows.
 # - Every run (manual or tag) uploads the packages as workflow artifacts.
-# - Pushing a tag like v4.1.0 also creates a GitHub release with them and SHA256SUMS.txt.
+# - Pushing a tag like v4.1.0 also creates a GitHub release with them and SHA256SUMS.txt;
+#   a tag with "-" (v5.0.0-alpha.2) makes a prerelease.
 # Daedalus Pad builds on the Daedalus core next to it (path = "../../IDEs/DaedalusIDEA/…", public),
 # which needs the private DaedalusPlugins next to it: the PLUGINS_TOKEN secret is a
 # read-only token for that repository.
@@ -17,7 +18,7 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   APP: daedalus-pad
-  CORE_REF: v4.1.0
+  CORE_REF: v5.0.0-alpha.2
   PLUGINS_REF: v4.1.0
 
 jobs:
@@ -97,4 +98,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist && sha256sum * > SHA256SUMS.txt && cd ..
-          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Daedalus Pad ${GITHUB_REF_NAME#v}" --generate-notes
+          pre=(); [[ "$GITHUB_REF_NAME" == *-* ]] && pre=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Daedalus Pad ${GITHUB_REF_NAME#v}" --generate-notes "${pre[@]}"

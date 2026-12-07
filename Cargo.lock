@@ -775,7 +775,7 @@ dependencies = [
 
 [[package]]
 name = "daedalus-pad"
-version = "4.1.0"
+version = "5.0.0-alpha.2"
 dependencies = [
  "daedalus-core",
  "daedalus-ui",
