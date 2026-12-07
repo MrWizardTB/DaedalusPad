@@ -18,7 +18,7 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   APP: daedalus-pad
-  CORE_REF: v5.0.0-beta.1
+  CORE_REF: v5.0.0-beta.2
   PLUGINS_REF: v4.1.0
 
 jobs:
