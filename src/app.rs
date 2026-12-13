@@ -7,8 +7,10 @@ use std::time::{Duration, Instant};
 
 use daedalus_core::edition::Dirs;
 use daedalus_core::state::EditorTab;
+use daedalus_core::updates::AutoUpdate;
 use daedalus_core::{AppState, Command, CommandBus, TextBuffer};
 use daedalus_ui::theme;
+use daedalus_ui::widgets::{self, UpdateAction};
 use egui::{Frame, Margin, Panel, RichText, ViewportCommand};
 
 use crate::files::{FileDialog, Mode, Outcome};
@@ -44,13 +46,15 @@ pub struct PadApp {
     loaded_rx: Receiver<Loaded>,
     started: Instant,
     first_frame_ms: Option<u128>,
+    /// Automatic updates (daily check at startup, install on click).
+    updates: Option<AutoUpdate>,
 }
 
 impl PadApp {
     pub fn new(ctx: &egui::Context, files: Vec<PathBuf>) -> Self {
         theme::install(ctx);
         let dirs = Dirs::resolve(DIR_NAME, &|k| std::env::var_os(k));
-        let session_path = dirs.map(|d| d.config.join("session.json"));
+        let session_path = dirs.as_ref().map(|d| d.config.join("session.json"));
         let session = session_path
             .as_deref()
             .map(Session::load)
@@ -82,6 +86,12 @@ impl PadApp {
             loaded_rx,
             started: Instant::now(),
             first_frame_ms: None,
+            updates: dirs.as_ref().map(|d| {
+                let repaint = ctx.clone();
+                AutoUpdate::for_app("pad", env!("CARGO_PKG_VERSION"), d, move || {
+                    repaint.request_repaint()
+                })
+            }),
         };
         app.restore(files);
         app
@@ -248,6 +258,21 @@ impl PadApp {
             PadCmd::ZoomReset => self.state.config.editor.font_size = DEFAULT_FONT,
             PadCmd::Exit => self.request_quit(ctx),
             PadCmd::About => self.about = true,
+            PadCmd::CheckUpdates => match &mut self.updates {
+                Some(up) => up.check_now(),
+                None => self
+                    .state
+                    .report("No settings folder: updates are off", true),
+            },
+            PadCmd::ToggleAutoUpdate => {
+                if let Some(up) = &mut self.updates {
+                    let on = !up.auto();
+                    up.set_auto(on);
+                    let msg = if on { "on" } else { "off" };
+                    self.state
+                        .report(format!("Check for updates at startup: {msg}"), false);
+                }
+            }
         }
     }
 
@@ -480,6 +505,27 @@ impl PadApp {
         self.pad_cmds.extend(out);
     }
 
+    fn update_bar(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let Some(up) = &mut self.updates else {
+            return;
+        };
+        up.poll();
+        if !up.should_show() {
+            return;
+        }
+        let mut action = None;
+        Panel::top("pad_update").show(ui, |ui| action = widgets::update_bar(ui, up.state()));
+        match action {
+            Some(UpdateAction::Install) => up.install(),
+            Some(UpdateAction::Dismiss) => up.dismiss(),
+            Some(UpdateAction::Restart) => match up.restart() {
+                Ok(()) => ctx.send_viewport_cmd(ViewportCommand::Close),
+                Err(e) => self.state.report(e, true),
+            },
+            None => {}
+        }
+    }
+
     fn status_bar(&mut self, ui: &mut egui::Ui) {
         let tab = self
             .state
@@ -654,6 +700,7 @@ impl eframe::App for PadApp {
         self.intercept_close(&ctx);
         self.handle_keys(&ctx);
         self.menu_bar(ui);
+        self.update_bar(ui, &ctx);
         self.status_bar(ui);
         egui::CentralPanel::default()
             .frame(Frame::new().fill(theme::bg_editor()))

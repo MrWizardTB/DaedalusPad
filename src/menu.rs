@@ -21,6 +21,8 @@ pub enum PadCmd {
     ZoomReset,
     Exit,
     About,
+    CheckUpdates,
+    ToggleAutoUpdate,
 }
 
 pub enum Item {
@@ -171,7 +173,19 @@ pub fn menus() -> Vec<(&'static str, Vec<Item>)> {
                 core("Previous Tab", Command::PrevTab, ks(shift_ctrl, Key::Tab)),
             ],
         ),
-        ("Help", vec![cmd("About Daedalus Pad", PadCmd::About, None)]),
+        (
+            "Help",
+            vec![
+                cmd("Check for Updates…", PadCmd::CheckUpdates, None),
+                cmd(
+                    "Check for Updates at Startup (On/Off)",
+                    PadCmd::ToggleAutoUpdate,
+                    None,
+                ),
+                Item::Sep,
+                cmd("About Daedalus Pad", PadCmd::About, None),
+            ],
+        ),
     ]
 }
 
